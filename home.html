@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageTurn — Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="home-page">
+        <nav class="navbar">
+            <a href="home.html" class="nav-brand">
+                <div class="brand-icon">📚</div>
+                <span>PageTurn</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#books">Browse</a></li>
+                <li><a href="#">My Loans</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+            <a href="index.html" class="btn-outline">Sign Out</a>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Discover Your Next <em>Great Read</em></h2>
+                <p>Borrow from our curated collection of timeless classics and modern favorites. Your next adventure is just a click away.</p>
+                <div class="hero-actions">
+                    <a href="#books" class="btn-hero">Browse Collection</a>
+                    <a href="#" class="btn-hero-secondary">How It Works</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-glow"></div>
+                <img src="assets/image/book1.png.jfif" alt="Classic leather-bound book" class="hero-book book-left">
+                <img src="assets/image/book2.png.jfif" alt="Philippine history book collection" class="hero-book book-right">
+            </div>
+        </section>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="number">2,400+</div>
+                <div class="label">Books Available</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">1,200</div>
+                <div class="label">Active Members</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">14 Days</div>
+                <div class="label">Borrow Period</div>
+            </div>
+        </div>
+
+        <section class="section" id="books">
+            <div class="section-header">
+                <h3>Featured Books</h3>
+                <p>Hand-picked titles ready to borrow today</p>
+            </div>
+
+            <div class="books-grid">
+                <article class="book-card">
+                    <div class="book-card-image">
+                        <img src="assets/image/book1.png.jfif" alt="The Art of Reading">
+                        <span class="book-badge">Popular</span>
+                    </div>
+                    <div class="book-card-body">
+                        <h4>The Art of Reading</h4>
+                        <p class="author">by Eleanor Whitmore</p>
+                        <p class="description">A timeless exploration of literature's power to transform minds and hearts through the ages.</p>
+                        <div class="book-meta">
+                            <span>Genre: Classic</span>
+                            <span class="available">● Available</span>
+                        </div>
+                        <button class="btn-borrow" data-book="The Art of Reading">Borrow Now</button>
+                    </div>
+                </article>
+
+                <article class="book-card">
+                    <div class="book-card-image">
+                        <img src="assets/image/book2.png.jfif" alt="La Independencia Filipina">
+                        <span class="book-badge">History</span>
+                    </div>
+                    <div class="book-card-body">
+                        <h4>La Independencia Filipina</h4>
+                        <p class="author">Historical Archives</p>
+                        <p class="description">A rare collection documenting the Philippine independence movement and its enduring legacy.</p>
+                        <div class="book-meta">
+                            <span>Genre: History</span>
+                            <span class="available">● Available</span>
+                        </div>
+                        <button class="btn-borrow" data-book="La Independencia Filipina">Borrow Now</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 PageTurn Library. Borrow responsibly, read passionately.</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const toast = document.getElementById('toast');
+
+        document.querySelectorAll('.btn-borrow').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const title = btn.dataset.book;
+                toast.textContent = `"${title}" has been added to your loans!`;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            });
+        });
+    </script>
+</body>
+</html>
